@@ -152,14 +152,14 @@ export async function searchReports(
   try {
     const embedding = await generateEmbedding(query);
 
-    const result = await client.search(COLLECTION_NAME, {
-      vector: embedding,
+    const result = await client.query(COLLECTION_NAME, {
+      query: embedding,
       limit,
       with_payload: true,
       score_threshold: 0.5,
     });
 
-    return result.map((point) => ({
+    return result.points.map((point) => ({
       id: point.id.toString(),
       title: point.payload?.title as string,
       description: point.payload?.description as string,
